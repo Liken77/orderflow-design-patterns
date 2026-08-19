@@ -1,0 +1,29 @@
+plugins {
+    id 'application'
+}
+
+group = 'br.com.liken'
+version = '1.0.0'
+description = 'Aplicação Java para demonstrar padrões de projeto em um fluxo de pedidos'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:6.0.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+application {
+    mainClass = 'br.com.liken.orderflow.Main'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
