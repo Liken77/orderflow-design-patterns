@@ -2,6 +2,21 @@
 
 [![Java Tests](https://github.com/Liken77/orderflow-design-patterns/actions/workflows/java-tests.yml/badge.svg)](https://github.com/Liken77/orderflow-design-patterns/actions/workflows/java-tests.yml)
 
+> **Portfólio | Java 17 · POO · Design Patterns · JUnit**
+>
+> Simulação de pedidos que demonstra a aplicação de padrões de projeto em um problema pequeno e verificável.
+
+## Tour técnico rápido
+
+| Para avaliar | Onde começar |
+|---|---|
+| Fluxo principal | [Main](src/main/java/br/com/liken/orderflow/Main.java) |
+| Orquestração | [OrderFacade](src/main/java/br/com/liken/orderflow/facade/OrderFacade.java) |
+| Extensibilidade | [PaymentStrategy](src/main/java/br/com/liken/orderflow/strategy/PaymentStrategy.java) |
+| Testes de comportamento | [OrderFacadeTest](src/test/java/br/com/liken/orderflow/facade/OrderFacadeTest.java) |
+
+**Escopo:** 3 padrões, 3 estratégias de pagamento e 3 classes de teste.
+
 Projeto desenvolvido para o desafio de Design Patterns com Java da DIO. A aplicação simula a finalização de pedidos com diferentes formas de pagamento e demonstra, de maneira simples, os padrões Singleton, Strategy e Facade.
 
 ## Objetivo
@@ -160,6 +175,11 @@ O relatório HTML será gerado em `build/reports/tests/test/index.html`.
 ## Aprendizados
 
 Durante o projeto, pratiquei como separar comportamentos que podem variar, reduzir o acoplamento entre classes e simplificar o acesso a um fluxo com várias etapas. Também ficou mais claro que um padrão deve resolver um problema do código, e não ser usado apenas para aumentar a quantidade de classes.
+
+## Limitações e próximos passos
+
+Este é um simulador de console: não realiza cobranças, não integra gateways, não armazena pedidos e não possui interface web. Um próximo passo possível seria separar a saída de console da regra de negócio e criar testes para arredondamento monetário e valores próximos de zero.
+
 
 ## Autor
 
