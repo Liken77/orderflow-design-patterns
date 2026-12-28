@@ -20,6 +20,9 @@ public class OrderFacade {
         validate(customer, amount, paymentStrategy);
 
         var normalizedAmount = amount.setScale(2, RoundingMode.HALF_EVEN);
+        if (normalizedAmount.signum() <= 0) {
+            throw new IllegalArgumentException("O valor do pedido deve ser maior que zero após arredondamento");
+        }
         var paymentResult = paymentStrategy.pay(normalizedAmount);
         var configuration = SystemConfiguration.getInstance();
 

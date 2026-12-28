@@ -13,13 +13,12 @@ public record PaymentResult(String method, BigDecimal amount, String message) {
         if (method.isBlank()) {
             throw new IllegalArgumentException("A forma de pagamento é obrigatória");
         }
+        amount = amount.setScale(2, RoundingMode.HALF_EVEN);
         if (amount.signum() <= 0) {
             throw new IllegalArgumentException("O valor do pagamento deve ser maior que zero");
         }
         if (message.isBlank()) {
             throw new IllegalArgumentException("A mensagem do pagamento é obrigatória");
         }
-
-        amount = amount.setScale(2, RoundingMode.HALF_EVEN);
     }
 }

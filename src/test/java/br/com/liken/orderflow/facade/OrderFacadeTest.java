@@ -50,4 +50,26 @@ class OrderFacadeTest {
                 IllegalArgumentException.class,
                 () -> orderFacade.finishOrder("Pedro", BigDecimal.ZERO, new PixPayment()));
     }
+
+    @Test
+    void shouldRejectAmountsThatRoundToZeroBeforeCallingPaymentStrategy() {
+        PaymentStrategy shouldNotRun = amount -> {
+            throw new AssertionError("A estratégia não deve receber um valor arredondado para zero");
+        };
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> orderFacade.finishOrder("Pedro", new BigDecimal("0.005"), shouldNotRun));
+    }
+
+    @Test
+    void shouldNormalizeSmallValidAmountBeforeCallingPaymentStrategy() {
+        PaymentStrategy strategy = amount -> {
+            assertEquals(new BigDecimal("0.01"), amount);
+            return new PaymentResult("PIX", amount, "Pagamento confirmado.");
+        };
+
+        assertEquals(new BigDecimal("0.01"),
+                orderFacade.finishOrder("Pedro", new BigDecimal("0.006"), strategy).amount());
+    }
 }

@@ -46,4 +46,24 @@ class PaymentStrategyTest {
                 IllegalArgumentException.class,
                 () -> payment.pay(BigDecimal.ZERO));
     }
+
+    @Test
+    void shouldRejectPositiveAmountsThatRoundToZero() {
+        for (PaymentStrategy strategy : new PaymentStrategy[] {
+                new PixPayment(), new CardPayment(), new BankSlipPayment() }) {
+            assertThrows(IllegalArgumentException.class,
+                    () -> strategy.pay(new BigDecimal("0.001")));
+            assertThrows(IllegalArgumentException.class,
+                    () -> strategy.pay(new BigDecimal("0.005")));
+        }
+    }
+
+    @Test
+    void shouldPreserveHalfEvenRoundingForValidAmounts() {
+        var payment = new PixPayment();
+
+        assertEquals(new BigDecimal("0.01"), payment.pay(new BigDecimal("0.006")).amount());
+        assertEquals(new BigDecimal("1.24"), payment.pay(new BigDecimal("1.235")).amount());
+        assertEquals(new BigDecimal("1.24"), payment.pay(new BigDecimal("1.245")).amount());
+    }
 }
