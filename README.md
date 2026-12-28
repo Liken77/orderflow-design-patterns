@@ -1,5 +1,7 @@
 # OrderFlow — Design Patterns com Java
 
+![OrderFlow: Pedidos e estratégias de pagamento; diagrama ilustrativo do fluxo](docs/cover.svg)
+
 [![Java Tests](https://github.com/Liken77/orderflow-design-patterns/actions/workflows/java-tests.yml/badge.svg)](https://github.com/Liken77/orderflow-design-patterns/actions/workflows/java-tests.yml)
 
 > **Portfólio | Java 17 · POO · Design Patterns · JUnit**
